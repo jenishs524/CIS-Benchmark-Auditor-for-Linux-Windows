@@ -1,0 +1,16 @@
+[
+    {
+        "id": "2.1.1",
+        "desc": "Ensure 'Accounts: Guest account status' is set to 'Disabled'",
+        "script": "Get-LocalUser -Name Guest | Select-Object Enabled",
+        "expected": "False",
+        "remediation": "Disable the Guest account via lusrmgr.msc or PowerShell."
+    },
+    {
+        "id": "2.2.1",
+        "desc": "Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is enabled",
+        "script": "Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa' -Name 'restrictanonymoussam'",
+        "expected": "1",
+        "remediation": "Set restrictanonymoussam = 1 in registry."
+    }
+]

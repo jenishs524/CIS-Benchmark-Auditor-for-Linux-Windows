@@ -1,0 +1,23 @@
+[
+    {
+        "id": "1.1.1",
+        "desc": "Ensure filesystem integrity is regularly checked",
+        "command": "grep -r 'aide --check' /etc/cron.* /etc/crontab",
+        "expected": "aide --check",
+        "remediation": "Install AIDE and set up a cron job to run it daily."
+    },
+    {
+        "id": "1.2.1",
+        "desc": "Ensure package manager repositories are configured",
+        "command": "apt-cache policy | grep http",
+        "expected": "http",
+        "remediation": "Ensure sources.list has valid repository entries."
+    },
+    {
+        "id": "2.1.1",
+        "desc": "Ensure NIS Client is not installed",
+        "command": "dpkg -l | grep nis",
+        "expected": "",
+        "remediation": "Remove NIS client: apt remove nis"
+    }
+]
